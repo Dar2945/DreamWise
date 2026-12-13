@@ -239,28 +239,33 @@
       </div>
 
       <!-- Centered Logotype Container -->
-      <div class="flex items-center justify-center min-h-[44px]">
+      <div class="flex items-center justify-center min-h-[56px]">
         <img
           id="brandLogoImg"
           src="./ver transparent bg.png"
           alt="DreamWise"
-          class="h-11 sm:h-12 w-auto max-w-[240px] object-contain mx-auto logo-glow"
+          class="h-14 sm:h-16 w-auto max-w-[290px] object-contain mx-auto logo-glow"
         />
         <!-- Styled Fraunces + Plus Jakarta Sans Fallback (shown only if none of the logo files exist) -->
-        <h1 id="logoFallbackText" class="hidden inline-flex items-center gap-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+        <h1 id="logoFallbackText" class="hidden inline-flex items-center gap-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
           <span class="font-sans">Dream</span><span class="font-serif italic text-starlight-gold font-semibold">Wise</span>
-          <svg class="w-4 h-4 text-starlight-gold -mt-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="w-5 h-5 text-starlight-gold -mt-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
           </svg>
         </h1>
       </div>
 
+      <!-- Hero White & Golden Title (Sized with clamp so no orphan word wraps on mobile) -->
+      <h2
+        style="font-size: clamp(1.1rem, 4.4vw, 1.38rem);"
+        class="mt-2 font-extrabold tracking-tight text-white leading-snug whitespace-nowrap"
+      >
+        Saatnya balik pegang <span class="font-serif italic text-starlight-gold font-semibold">kendali waktumu!</span>
+      </h2>
+
       <!-- Tagline & Sub-bio -->
-      <p class="mt-2.5 text-xs sm:text-[13px] font-bold tracking-wide text-starlight-gold">
+      <p class="mt-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-starlight-blue">
         Sahabat Fokus Mahasiswa • Dari 4 Jam Melamun ke Kendali Penuh
-      </p>
-      <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-md">
-        Aplikasi pendamping fokus untuk mengatasi <span class="text-white font-semibold">Maladaptive Daydreaming (MD)</span> melalui Grounding, Journal Pemicu, &amp; Audio Fokus.
       </p>
     </header>
 
@@ -387,7 +392,7 @@
               <!-- Feature 2 -->
               <div class="p-3 rounded-xl bg-night-900/75 border border-starlight-blue/15">
                 <div class="flex items-center gap-2 text-starlight-gold font-bold text-xs mb-1">
-                  <span>📓</span> Journal Pemicu Lamunan
+                  <span>📓</span> Journaling
                 </div>
                 <p class="text-[11.5px] text-slate-300 leading-relaxed">
                   Catat waktu, mood, dan pemicu harian agar pola melamun mudah dikenali &amp; diputus.
