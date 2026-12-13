@@ -1,568 +1,446 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DreamWise (@dreamwise.me) • Bio Links & UI/UX Prototype</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>DreamWise — Sahabat Fokus Mahasiswa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['"Fraunces"', 'serif'],
-          },
-          colors: {
-            night: {
-              950: '#070B1A',
-              900: '#090F26',
-              800: '#0F1A42',
-              700: '#162457',
-            },
-            starlight: {
-              gold: '#FCD34D',
-              amber: '#FACC15',
-              blue: '#93C5FD',
-              periwinkle: '#60A5FA',
-            }
-          },
-          animation: {
-            'float': 'float 4.5s ease-in-out infinite',
-            'twinkle': 'twinkle 3s ease-in-out infinite',
-            'twinkle-delayed': 'twinkle 3.8s ease-in-out 1.4s infinite',
-            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-7px)' },
-            },
-            twinkle: {
-              '0%, 100%': { opacity: '0.35', transform: 'scale(0.92)' },
-              '50%': { opacity: '1', transform: 'scale(1.08)' },
-            },
-            pulseGlow: {
-              '0%, 100%': { boxShadow: '0 0 20px rgba(252, 211, 77, 0.25)' },
-              '50%': { boxShadow: '0 0 34px rgba(252, 211, 77, 0.52)' },
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Midnight navy celestial night-sky background */
+    :root {
+      --dw-navy: #0B1124;
+      --dw-card: #121D3D;
+      --dw-border: rgba(139, 159, 255, 0.24);
+      --dw-gold: #F8D448;
+      --dw-periwinkle: #8B9FFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      background-color: #090F26;
-      background-image:
-        radial-gradient(circle at 18% 12%, rgba(59, 130, 246, 0.18) 0%, transparent 42%),
-        radial-gradient(circle at 82% 28%, rgba(252, 211, 77, 0.09) 0%, transparent 38%),
-        radial-gradient(circle at 50% 95%, rgba(30, 58, 138, 0.36) 0%, transparent 55%),
-        linear-gradient(180deg, #090F26 0%, #0C1434 55%, #0F1A42 100%);
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--dw-navy);
+      color: #F8FAFC;
       min-height: 100vh;
       overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(79, 117, 255, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 85% 28%, rgba(248, 212, 72, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(30, 58, 138, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #090E1E 0%, #0E1733 52%, #0A1126 100%);
     }
 
-    /* Glassmorphic DreamWise card border */
-    .dw-card {
-      background: rgba(15, 26, 66, 0.74);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(147, 197, 253, 0.22);
-      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    .font-serif-accent {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
     }
 
-    .dw-card:hover {
-      background: rgba(22, 36, 87, 0.9);
-      border-color: rgba(252, 211, 77, 0.55);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px -8px rgba(4, 8, 24, 0.7), 0 0 18px rgba(147, 197, 253, 0.16);
+    .hero-title {
+      font-size: clamp(1.1rem, 4.4vw, 1.38rem);
+      line-height: 1.3;
     }
 
-    .dw-card:active {
-      transform: translateY(0px) scale(0.99);
-    }
-
-    /* Logotype contrast drop-shadow so white lettering + gold sparkle stand out cleanly */
-    .logo-glow {
-      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 14px rgba(147, 197, 253, 0.25));
-    }
-
-    /* Smooth accordion transition */
-    .accordion-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s ease-out;
-    }
-    .accordion-content.open {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
+    .starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
       overflow: hidden;
     }
 
-    /* Grounding Card Step Themes matching DreamWise App Screenshots */
-    .grounding-card-dark {
-      background: radial-gradient(circle at 50% 24%, rgba(252, 211, 77, 0.14) 0%, rgba(18, 19, 24, 0.96) 58%), #121318;
-      border: 1px solid rgba(252, 211, 77, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px -10px rgba(0, 0, 0, 0.65);
-      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    .twinkle {
+      animation: twinkleAnim 3.6s ease-in-out infinite;
     }
 
-    .grounding-card-cobalt {
-      background-color: #2563EB;
-      background-image:
-        radial-gradient(circle at 20% 18%, rgba(147, 197, 253, 0.35) 0%, transparent 48%),
-        radial-gradient(circle at 85% 85%, rgba(29, 78, 216, 0.85) 0%, transparent 55%),
-        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
-        linear-gradient(155deg, #3B82F6 0%, #2563EB 52%, #1D4ED8 100%);
-      background-size: 100% 100%, 100% 100%, 14px 14px, 100% 100%;
+    .twinkle-delay {
+      animation: twinkleAnim 4.2s ease-in-out 1.4s infinite;
+    }
+
+    .float-slow {
+      animation: floatAnim 5s ease-in-out infinite;
+    }
+
+    @keyframes twinkleAnim {
+      0%, 100% { opacity: 0.35; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .dw-card {
+      background: linear-gradient(165deg, rgba(20, 32, 68, 0.9) 0%, rgba(13, 21, 46, 0.94) 100%);
+      border: 1px solid var(--dw-border);
+      box-shadow: 0 12px 30px -10px rgba(3, 7, 18, 0.7);
+      backdrop-filter: blur(10px);
+    }
+
+    .dw-link-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dw-link-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(248, 212, 72, 0.55);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.85), 0 0 0 1px rgba(248, 212, 72, 0.2);
+    }
+
+    .dw-link-card:active {
+      transform: translateY(0px) scale(0.99);
+    }
+
+    .dw-cta-gold {
+      background: linear-gradient(135deg, #FBE06B 0%, #F4C634 100%);
+      color: #0D142B;
+      box-shadow: 0 10px 26px -6px rgba(248, 212, 72, 0.45);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dw-cta-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 14px 32px -6px rgba(248, 212, 72, 0.6);
+    }
+
+    .dw-cta-gold:active {
+      transform: translateY(0px) scale(0.99);
+    }
+
+    /* Grounding Card Styles matching DreamWise App UI */
+    .grounding-dark-mode {
+      background: radial-gradient(circle at 50% 25%, #232429 0%, #16171A 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .grounding-cobalt-mode {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(29, 78, 216, 0.55) 0%, transparent 50%),
+        linear-gradient(160deg, #3B73F6 0%, #2558E4 55%, #1D4ED8 100%);
       border: 1px solid rgba(191, 219, 254, 0.45);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 28px -8px rgba(37, 99, 235, 0.45);
-      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090F26;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1E2E66;
-      border-radius: 999px;
+    .grounding-cobalt-mode::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.18;
+      pointer-events: none;
+      background-image: radial-gradient(#ffffff 0.75px, transparent 0.75px);
+      background-size: 6px 6px;
     }
   </style>
 </head>
-<body class="text-slate-100 font-sans antialiased selection:bg-starlight-gold selection:text-night-900">
+<body class="antialiased selection:bg-[#F8D448] selection:text-[#0B1124]">
 
-  <!-- Decorative Ambient Starfield & Celestial Swirl -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-    <svg class="absolute -top-10 -right-16 w-72 h-96 opacity-10 text-blue-300" viewBox="0 0 300 400" fill="none">
-      <path d="M260 -20C140 40 120 150 220 190C320 230 290 340 160 390" stroke="currentColor" stroke-width="34" stroke-linecap="round"/>
+  <!-- Celestial Background Decorations -->
+  <div class="starfield" aria-hidden="true">
+    <svg class="absolute top-12 left-[10%] w-6 h-6 text-[#8B9FFF] twinkle" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"/>
     </svg>
-
-    <!-- 4-point sparkles -->
-    <svg class="absolute top-14 left-8 w-5 h-5 text-white/80 animate-twinkle" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+    <svg class="absolute top-28 right-[12%] w-5 h-5 text-[#F8D448] twinkle-delay" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.2 9.2L21.5 9.2L15.6 13.5L17.8 20.8L12 16.5L6.2 20.8L8.4 13.5L2.5 9.2L9.8 9.2L12 2Z"/>
     </svg>
-    <svg class="absolute top-36 right-9 w-4 h-4 text-starlight-gold/85 animate-twinkle-delayed" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+    <svg class="absolute top-[42%] left-[6%] w-4 h-4 text-[#F8D448]/70 twinkle-delay" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"/>
     </svg>
-    <svg class="absolute top-1/2 left-5 w-3.5 h-3.5 text-starlight-blue/65 animate-twinkle" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
-    </svg>
-    <svg class="absolute top-2/3 right-6 w-3 h-3 text-white/50 animate-twinkle-delayed" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
-    </svg>
-    <svg class="absolute bottom-28 right-8 w-5 h-5 text-starlight-gold/75 animate-twinkle-delayed" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2L14.7 8.4L21.6 9.1L16.4 13.7L17.9 20.5L12 16.9L6.1 20.5L7.6 13.7L2.4 9.1L9.3 8.4L12 2Z"/>
-    </svg>
-
-    <!-- Soft Bottom Cloud Silhouette -->
-    <svg class="absolute bottom-0 left-0 w-full h-28 text-[#101C47]/65" viewBox="0 0 1440 180" preserveAspectRatio="none" fill="currentColor">
-      <path d="M0,110 C180,60 320,145 520,115 C740,80 910,155 1130,110 C1280,80 1370,115 1440,100 L1440,180 L0,180 Z"/>
+    <svg class="absolute bottom-24 right-[9%] w-7 h-7 text-[#8B9FFF]/60 twinkle" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"/>
     </svg>
   </div>
 
-  <!-- Main Container (Mobile-First Bio Link Width) -->
-  <main class="relative z-10 max-w-lg mx-auto px-4 pt-8 pb-14 sm:pt-12 flex flex-col items-center">
+  <!-- Main Container -->
+  <main class="relative z-10 max-w-[460px] mx-auto px-4 pt-7 pb-14 flex flex-col items-center">
 
-    <!-- Top Badge Bar (No Share Bio Button) -->
+    <!-- Top Context Pill -->
     <div class="w-full flex items-center justify-center mb-5">
-      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-night-800/90 border border-starlight-blue/25 text-starlight-gold shadow-sm">
-        <span class="w-1.5 h-1.5 rounded-full bg-starlight-gold animate-pulse"></span>
-        Design Thinking Prototype
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#162247]/90 border border-[#8B9FFF]/30 text-[#F8D448]">
+        <span>✦</span> Design Thinking Prototype
       </span>
     </div>
 
-    <!-- Brand Header with Multi-Filename Auto-Resolving Avatar & Logotype -->
-    <header class="w-full text-center flex flex-col items-center mb-7">
-      <!-- Circular Profile Avatar with Soft Celestial Glow -->
-      <div class="relative mb-4 animate-float">
-        <div class="w-24 h-24 rounded-full bg-gradient-to-b from-[#172863] to-[#0D1536] p-1 border-2 border-starlight-gold/75 shadow-[0_0_30px_rgba(147,197,253,0.35)] flex items-center justify-center overflow-hidden">
+    <!-- Profile Avatar (Auto-resolves local file or falls back to Lumi SVG) -->
+    <div class="relative mb-4 float-slow">
+      <div class="w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-[#3B73F6] via-[#8B9FFF] to-[#F8D448] shadow-[0_0_35px_rgba(96,143,255,0.4)]">
+        <div class="w-full h-full rounded-full bg-[#0D1631] overflow-hidden flex items-center justify-center relative">
           <img
-            id="profileAvatarImg"
-            src="./Propel Pic (1).jpg"
-            alt="Foto Profil Lumi DreamWise"
-            class="w-full h-full rounded-full object-cover"
+            id="avatarImg"
+            alt="DreamWise Lumi Profile Picture"
+            class="w-full h-full object-cover hidden"
           />
-          <!-- Bespoke Lumi SVG Fallback (shown only if none of the candidate files exist) -->
-          <svg id="lumiFallbackSvg" class="hidden w-20 h-20" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maskot Lumi DreamWise">
-            <defs>
-              <radialGradient id="lumiGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.45"/>
-                <stop offset="100%" stop-color="#93C5FD" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="lumiHair" x1="30" y1="25" x2="90" y2="85" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#E0F2FE"/>
-                <stop offset="55%" stop-color="#7DD3FC"/>
-                <stop offset="100%" stop-color="#3B82F6"/>
-              </linearGradient>
-              <linearGradient id="lumiCloak" x1="35" y1="62" x2="85" y2="105" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#1E3A8A"/>
-                <stop offset="100%" stop-color="#172554"/>
-              </linearGradient>
-            </defs>
-            <circle cx="60" cy="62" r="52" fill="url(#lumiGlow)"/>
-            <path d="M38 35C36 25 46 18 60 18C74 18 84 25 82 35" stroke="#FCD34D" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M45 22L47 16L52 20L60 14L68 20L73 16L75 22" stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M31 54C21 49 17 56 23 63C19 66 24 72 32 69" fill="#BAE6FD" stroke="#60A5FA" stroke-width="1.5"/>
-            <path d="M89 54C99 49 103 56 97 63C101 66 96 72 88 69" fill="#BAE6FD" stroke="#60A5FA" stroke-width="1.5"/>
-            <path d="M34 68C28 79 27 92 38 96C46 99 74 99 82 96C93 92 92 79 86 68L60 64L34 68Z" fill="url(#lumiCloak)" stroke="#93C5FD" stroke-width="1.8"/>
-            <line x1="53" y1="77" x2="67" y2="77" stroke="#FCD34D" stroke-width="2" stroke-linecap="round"/>
-            <line x1="52" y1="84" x2="68" y2="84" stroke="#FCD34D" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="53" cy="77" r="1.8" fill="#FCD34D"/>
-            <circle cx="67" cy="77" r="1.8" fill="#FCD34D"/>
-            <circle cx="52" cy="84" r="1.8" fill="#FCD34D"/>
-            <circle cx="68" cy="84" r="1.8" fill="#FCD34D"/>
-            <ellipse cx="47" cy="100" rx="6" ry="4" fill="#BAE6FD"/>
-            <ellipse cx="73" cy="100" rx="6" ry="4" fill="#BAE6FD"/>
-            <circle cx="60" cy="52" r="21" fill="#F8FAFC"/>
-            <path d="M38 52C38 35 48 27 61 27C74 27 83 36 82 53C78 46 72 43 66 44C62 52 54 57 43 58C40 57 38 55 38 52Z" fill="url(#lumiHair)" stroke="#60A5FA" stroke-width="1.5"/>
-            <path d="M67 51C69 48.5 73 48.5 75 51C73 53.5 69 53.5 67 51Z" fill="#F59E0B"/>
-            <circle cx="71" cy="50.5" r="1.2" fill="#FEF08A"/>
-            <path d="M41 64C48 69 72 69 79 64C80 68 75 72 60 72C45 72 40 68 41 64Z" fill="#1D4ED8" stroke="#93C5FD" stroke-width="1.5"/>
+          <!-- Fallback Lumi Mascot SVG -->
+          <svg id="avatarFallback" class="w-24 h-24" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="56" fill="#0E1836"/>
+            <!-- Halo -->
+            <ellipse cx="52" cy="27" rx="18" ry="6" transform="rotate(-18 52 27)" stroke="#E5C87B" stroke-width="3.2" fill="none"/>
+            <!-- Wings -->
+            <path d="M31 54C20 50 18 62 28 66C20 69 22 78 32 76" fill="#A5D8FF" stroke="#3B6CB7" stroke-width="2"/>
+            <path d="M89 54C100 50 102 62 92 66C100 69 98 78 88 76" fill="#A5D8FF" stroke="#3B6CB7" stroke-width="2"/>
+            <!-- Body / Cloak -->
+            <path d="M36 62C34 80 40 94 60 94C80 94 86 80 84 62C78 56 42 56 36 62Z" fill="#E0F2FE" stroke="#2B4C8C" stroke-width="2.2"/>
+            <path d="M42 61L35 86L47 89L51 64" fill="#1E3A8A"/>
+            <path d="M78 61L85 86L73 89L69 64" fill="#1E3A8A"/>
+            <!-- Cloak Clasps -->
+            <line x1="53" y1="68" x2="67" y2="66" stroke="#E5C87B" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="53" y1="75" x2="67" y2="73" stroke="#E5C87B" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="54" y1="82" x2="66" y2="80" stroke="#E5C87B" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Head & Hair -->
+            <circle cx="60" cy="48" r="19" fill="#FFFFFF" stroke="#2B4C8C" stroke-width="2.2"/>
+            <path d="M41 48C41 34 52 28 63 29C74 30 80 39 79 51C73 45 68 41 62 39C59 46 52 50 41 48Z" fill="#7DD3FC" stroke="#2B4C8C" stroke-width="2"/>
+            <!-- Eye -->
+            <path d="M64 47C66 44.5 70 44.5 72 47C70 49.5 66 49.5 64 47Z" fill="#F8D448" stroke="#92400E" stroke-width="1.2"/>
+            <!-- Scarf -->
+            <path d="M44 59C52 64 68 64 76 59C77 63 74 66 60 66C46 66 43 63 44 59Z" fill="#1D4ED8"/>
           </svg>
         </div>
-
-        <!-- Floating Mini Star Badge -->
-        <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-starlight-gold text-night-900 flex items-center justify-center shadow-md border-2 border-night-900" title="Lumi • Sahabat Fokus">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
-          </svg>
-        </span>
       </div>
+      <!-- Sparkle Accent -->
+      <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#15224B] border border-[#F8D448]/60 flex items-center justify-center text-[#F8D448] text-xs shadow-md">
+        ✦
+      </span>
+    </div>
 
-      <!-- Centered Logotype Container -->
-      <div class="flex items-center justify-center min-h-[56px]">
+    <!-- Logotype (Auto-resolves local file or falls back to styled DreamWise wordmark) -->
+    <div class="flex flex-col items-center text-center mb-6 w-full">
+      <div class="h-14 sm:h-16 flex items-center justify-center mb-1.5 px-2">
         <img
-          id="brandLogoImg"
-          src="./ver transparent bg.png"
-          alt="DreamWise"
-          class="h-14 sm:h-16 w-auto max-w-[290px] object-contain mx-auto logo-glow"
+          id="logoImg"
+          alt="DreamWise Logotype"
+          class="max-h-14 sm:max-h-16 max-w-[290px] w-auto object-contain hidden drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
         />
-        <!-- Styled Fraunces + Plus Jakarta Sans Fallback (shown only if none of the logo files exist) -->
-        <h1 id="logoFallbackText" class="hidden inline-flex items-center gap-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-          <span class="font-sans">Dream</span><span class="font-serif italic text-starlight-gold font-semibold">Wise</span>
-          <svg class="w-5 h-5 text-starlight-gold -mt-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
-          </svg>
+        <h1 id="logoFallback" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white flex items-center gap-1">
+          <span>Dream</span><span class="font-serif-accent font-bold text-[#F8D448]">Wise</span>
+          <span class="text-[#F8D448] text-lg ml-0.5">✦</span>
         </h1>
       </div>
 
-      <!-- Hero White & Golden Title (Sized with clamp so no orphan word wraps on mobile) -->
-      <h2
-        style="font-size: clamp(1.1rem, 4.4vw, 1.38rem);"
-        class="mt-2 font-extrabold tracking-tight text-white leading-snug whitespace-nowrap"
-      >
-        Saatnya balik pegang <span class="font-serif italic text-starlight-gold font-semibold">kendali waktumu!</span>
-      </h2>
-
-      <!-- Tagline & Sub-bio -->
-      <p class="mt-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-starlight-blue">
-        Sahabat Fokus Mahasiswa • Dari 4 Jam Melamun ke Kendali Penuh
+      <p class="hero-title font-bold text-white tracking-tight px-1">
+        Saatnya pegang kembali <span class="font-serif-accent text-[#F8D448] font-bold">kendali waktumu!</span>
       </p>
-    </header>
+    </div>
 
-    <!-- Primary & Secondary Linktree Cards -->
-    <section class="w-full space-y-3.5" aria-label="Tautan Utama DreamWise">
+    <!-- Primary Links Stack -->
+    <section class="w-full space-y-3.5 mb-6" aria-label="Tautan Utama DreamWise">
 
-      <!-- 1. FEATURED PRIMARY LINK: Figma Interactive Prototype -->
+      <!-- 1. Figma Prototype CTA -->
       <a
         href="https://www.figma.com/proto/ky9WgyHr2FH4W5AmWQgN6y/Design-Thinking---Apps--?node-id=805-2707&p=f&t=KLbJxJX8bxiEUKS2-1&scaling=scale-down&content-scaling=fixed&page-id=125%3A222&starting-point-node-id=805%3A2707&show-proto-sidebar=1"
         target="_blank"
         rel="noopener noreferrer"
-        class="group block w-full rounded-2xl p-4 bg-gradient-to-r from-[#FCD34D] via-[#FACC15] to-[#F59E0B] text-night-950 shadow-lg animate-pulse-glow hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+        class="dw-cta-gold w-full rounded-2xl p-4 flex items-center justify-between group"
       >
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-night-950/12 flex items-center justify-center shrink-0 text-night-950">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <rect x="6" y="2" width="12" height="20" rx="2.5"/>
-                <path d="M10 18h4" stroke-linecap="round"/>
-                <path d="M10 9l4 2.5-4 2.5V9z" fill="currentColor" stroke="none"/>
-              </svg>
-            </div>
-            <div class="text-left">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-extrabold text-[15px] sm:text-base leading-tight">
-                  Coba Prototipe Interaktif (Figma)
-                </span>
-                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-night-950 text-starlight-gold">
-                  Interaktif
-                </span>
-              </div>
-              <p class="text-xs font-medium text-night-900/85 mt-0.5">
-                Eksplorasi langsung alur aplikasi &amp; fitur DreamWise
-              </p>
-            </div>
-          </div>
-
-          <div class="w-8 h-8 rounded-full bg-night-950/10 group-hover:bg-night-950/20 flex items-center justify-center shrink-0 transition">
-            <svg class="w-4 h-4 text-night-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[#0B1124]/15 flex items-center justify-center shrink-0">
+            <!-- Figma Icon -->
+            <svg class="w-6 h-6 text-[#0B1124]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8.5 2C6.57 2 5 3.57 5 5.5C5 6.88 5.8 8.07 6.96 8.64C5.8 9.21 5 10.4 5 11.78C5 13.71 6.57 15.28 8.5 15.28H12V2H8.5ZM8.5 15.28C6.57 15.28 5 16.85 5 18.78C5 20.71 6.57 22.28 8.5 22.28C10.43 22.28 12 20.71 12 18.78V15.28H8.5ZM15.5 2H12V8.64H15.5C17.43 8.64 19 7.07 19 5.14C19 3.21 17.43 2 15.5 2ZM15.5 8.64C13.57 8.64 12 10.21 12 12.14C12 14.07 13.57 15.64 15.5 15.64C17.43 15.64 19 14.07 19 12.14C19 10.21 17.43 8.64 15.5 8.64Z"/>
             </svg>
           </div>
+          <div class="text-left">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-[15px] leading-tight">Coba Prototipe Aplikasi</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-extrabold uppercase rounded bg-[#0B1124] text-[#F8D448]">Figma</span>
+            </div>
+            <p class="text-xs font-medium text-[#0B1124]/80 mt-0.5">
+              Klik untuk menjelajahi alur interaktif DreamWise
+            </p>
+          </div>
         </div>
+        <svg class="w-5 h-5 text-[#0B1124] shrink-0 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
       </a>
 
-      <!-- 2. SECONDARY LINK: Instagram @dreamwise.me -->
+      <!-- 2. Instagram Profile Link -->
       <a
         href="https://www.instagram.com/dreamwise.me/"
         target="_blank"
         rel="noopener noreferrer"
-        class="dw-card group block w-full rounded-2xl p-4"
+        class="dw-card dw-link-card w-full rounded-2xl p-4 flex items-center justify-between group"
       >
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500/20 via-pink-500/20 to-indigo-500/25 border border-starlight-blue/25 flex items-center justify-center shrink-0 text-starlight-gold">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
-                <circle cx="12" cy="12" r="4"/>
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-              </svg>
-            </div>
-            <div class="text-left">
-              <h2 class="font-bold text-[15px] text-white group-hover:text-starlight-gold transition-colors">
-                Instagram @dreamwise.me
-              </h2>
-              <p class="text-xs text-slate-300 mt-0.5">
-                Edukasi Maladaptive Daydreaming &amp; Tips Fokus
-              </p>
-            </div>
-          </div>
-
-          <div class="w-8 h-8 rounded-full bg-white/5 group-hover:bg-starlight-gold/15 flex items-center justify-center shrink-0 transition">
-            <svg class="w-4 h-4 text-starlight-blue group-hover:text-starlight-gold transition-colors" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
             </svg>
           </div>
+          <div class="text-left">
+            <span class="font-bold text-[15px] text-white block leading-tight">Instagram @dreamwise.me</span>
+            <span class="text-xs text-slate-300 mt-0.5 block">Edukasi Maladaptive Daydreaming & tips fokus</span>
+          </div>
         </div>
+        <svg class="w-5 h-5 text-[#8B9FFF] shrink-0 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
       </a>
 
-      <!-- 3. ACCORDION 1: 6 Fitur Utama DreamWise -->
+      <!-- 3. Interactive Grounding Mini-Demo Accordion -->
       <div class="dw-card rounded-2xl overflow-hidden">
         <button
-          id="featuresToggle"
+          id="toggleGroundingBtn"
           type="button"
-          aria-expanded="false"
-          class="w-full p-4 flex items-center justify-between gap-3 text-left cursor-pointer"
+          class="w-full p-4 flex items-center justify-between text-left hover:bg-white/[0.03] transition-colors"
+          aria-expanded="true"
         >
           <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-starlight-blue/15 border border-starlight-blue/25 flex items-center justify-center shrink-0 text-starlight-blue">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+            <div class="w-11 h-11 rounded-xl bg-[#2558E4]/25 border border-[#60A5FA]/40 flex items-center justify-center shrink-0 text-[#F8D448]">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
               </svg>
             </div>
             <div>
-              <h2 class="font-bold text-[15px] text-white">
-                6 Fitur Utama DreamWise
-              </h2>
-              <p class="text-xs text-slate-300 mt-0.5">
-                Ringkasan solusi konsep aplikasi dalam prototipe
-              </p>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-[15px] text-white">Mini Demo: Grounding</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2558E4]/30 text-[#93C5FD] border border-[#60A5FA]/30">6 Langkah</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-0.5">Tarik diri dari lamunan kembali ke saat ini</p>
             </div>
           </div>
-
-          <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0">
-            <svg id="featuresChevron" class="w-4 h-4 text-starlight-gold transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </div>
+          <svg id="groundingChevron" class="w-5 h-5 text-[#8B9FFF] transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
         </button>
 
-        <!-- Accordion 1 Body -->
-        <div id="featuresContent" class="accordion-content">
-          <div class="accordion-inner">
-            <div class="px-4 pb-4 pt-1 border-t border-starlight-blue/15 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <!-- Feature 1 -->
-              <div class="p-3 rounded-xl bg-night-900/75 border border-starlight-blue/15">
-                <div class="flex items-center gap-2 text-starlight-gold font-bold text-xs mb-1">
-                  <span>👁️</span> Grounding 5-4-3-2-1
-                </div>
-                <p class="text-[11.5px] text-slate-300 leading-relaxed">
-                  Panduan sensorik 60 detik + Body Scan untuk menarik kesadaran kembali ke dunia nyata.
-                </p>
-              </div>
-              <!-- Feature 2 -->
-              <div class="p-3 rounded-xl bg-night-900/75 border border-starlight-blue/15">
-                <div class="flex items-center gap-2 text-starlight-gold font-bold text-xs mb-1">
-                  <span>📓</span> Journaling
-                </div>
-                <p class="text-[11.5px] text-slate-300 leading-relaxed">
-                  Catat waktu, mood, dan pemicu harian agar pola melamun mudah dikenali &amp; diputus.
-                </p>
-              </div>
-              <!-- Feature 3 -->
-              <div class="p-3 rounded-xl bg-night-900/75 border border-starlight-blue/15">
-                <div class="flex items-center gap-2 text-starlight-gold font-bold text-xs mb-1">
-                  <span>🎧</span> Noise List Fokus
-                </div>
-                <p class="text-[11.5px] text-slate-300 leading-relaxed">
-                  Brown, Pink, Rain &amp; Ocean Noise tanpa lirik agar otak masuk mode Deep Work.
-                </p>
-              </div>
-              <!-- Feature 4 -->
-              <div class="p-3 rounded-xl bg-night-900/75 border border-starlight-blue/15">
-                <div class="flex items-center gap-2 text-starlight-gold font-bold text-xs mb-1">
-                  <span>🗓️</span> Daily Planner &amp; Micro-Step
-                </div>
-                <p class="text-[11.5px] text-slate-300 leading-relaxed">
-                  Pecah tugas kuliah besar jadi langkah kecil 10 menit agar otak tidak panik &amp; kabur.
-                </p>
-              </div>
-              <!-- Feature 5 -->
-              <div class="p-3 rounded-xl bg-night-900/75 border border-starlight-blue/15">
-                <div class="flex items-center gap-2 text-starlight-gold font-bold text-xs mb-1">
-                  <span>📊</span> Progress Tracking
-                </div>
-                <p class="text-[11.5px] text-slate-300 leading-relaxed">
-                  Pantau penurunan durasi melamun &amp; konsistensi fokus mingguan bersama Lumi.
-                </p>
-              </div>
-              <!-- Feature 6 -->
-              <div class="p-3 rounded-xl bg-night-900/75 border border-starlight-blue/15">
-                <div class="flex items-center gap-2 text-starlight-gold font-bold text-xs mb-1">
-                  <span>🧠</span> News Feed Edukasi Klinis
-                </div>
-                <p class="text-[11.5px] text-slate-300 leading-relaxed">
-                  Artikel singkat berbasis riset neurosains seputar pengelolaan Maladaptive Daydreaming.
-                </p>
-              </div>
+        <!-- Grounding Interactive Widget Body -->
+        <div id="groundingPanel" class="px-4 pb-4">
+          <div id="groundingCard" class="grounding-dark-mode rounded-2xl p-5 text-center transition-all duration-300 shadow-inner">
+            <!-- Top Step Indicator -->
+            <div class="flex items-center justify-between text-[11px] font-semibold mb-3 opacity-85">
+              <span id="groundingStepLabel" class="text-[#F8D448]">Langkah 1 dari 6</span>
+              <div class="flex items-center gap-1" id="groundingDots"></div>
+            </div>
+
+            <!-- Icon / Visual -->
+            <div id="groundingIconWrap" class="w-12 h-12 mx-auto mb-3 rounded-full bg-white/10 flex items-center justify-center text-[#F8D448]">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3" fill="#F8D448"/>
+              </svg>
+            </div>
+
+            <!-- Prompt Title & Description -->
+            <h3 id="groundingTitle" class="text-xl font-extrabold text-white tracking-tight mb-2">
+              Apa yang kamu lihat?
+            </h3>
+            <p id="groundingDesc" class="text-xs sm:text-[13px] text-white/90 leading-relaxed max-w-[310px] mx-auto mb-5">
+              Amati benda, warna, dan detail di sekitarmu. Perhatikan hal-hal yang mungkin terlewat.
+            </p>
+
+            <!-- Navigation Buttons -->
+            <div class="flex items-center gap-2">
+              <button
+                id="groundingPrevBtn"
+                type="button"
+                class="hidden px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white transition-colors"
+              >
+                Kembali
+              </button>
+              <button
+                id="groundingNextBtn"
+                type="button"
+                class="flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-[#2558E4] hover:bg-[#1D4ED8] text-white shadow-md transition-all"
+              >
+                Selanjutnya
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 4. ACCORDION 2: Coba Mini Grounding & Audio Fokus -->
-      <div class="dw-card rounded-2xl overflow-hidden">
-        <button
-          id="widgetToggle"
-          type="button"
-          aria-expanded="false"
-          class="w-full p-4 flex items-center justify-between gap-3 text-left cursor-pointer"
-        >
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-emerald-400/15 border border-emerald-300/25 flex items-center justify-center shrink-0 text-emerald-300">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+      <!-- 4. Audio Fokus (Brown Noise & Rain) Mini Player -->
+      <div class="dw-card rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#F8D448]/15 border border-[#F8D448]/35 flex items-center justify-center text-[#F8D448] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 18v-6a9 9 0 0118 0v6"/>
+                <path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/>
               </svg>
             </div>
             <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h2 class="font-bold text-[15px] text-white">
-                  Coba Mini Grounding &amp; Audio Fokus
-                </h2>
-                <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
-                  Live Demo
-                </span>
-              </div>
-              <p class="text-xs text-slate-300 mt-0.5">
-                Latihan Grounding 6 langkah &amp; audio penenang fokus
-              </p>
+              <span class="font-bold text-sm text-white block">Audio Fokus (Noise List)</span>
+              <span id="noiseStatus" class="text-[11px] text-slate-300">Redam pikiran berisik tanpa lirik lagu</span>
             </div>
           </div>
 
-          <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0">
-            <svg id="widgetChevron" class="w-4 h-4 text-starlight-gold transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              data-noise="brown"
+              class="noise-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#1C2B59] hover:bg-[#273B7A] text-[#F8D448] border border-[#8B9FFF]/25 transition-colors"
+            >
+              Brown
+            </button>
+            <button
+              type="button"
+              data-noise="rain"
+              class="noise-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#1C2B59] hover:bg-[#273B7A] text-[#93C5FD] border border-[#8B9FFF]/25 transition-colors"
+            >
+              Rain
+            </button>
           </div>
+        </div>
+      </div>
+
+      <!-- 5. 6 Fitur Utama DreamWise Accordion -->
+      <div class="dw-card rounded-2xl overflow-hidden">
+        <button
+          id="toggleFeaturesBtn"
+          type="button"
+          class="w-full p-4 flex items-center justify-between text-left hover:bg-white/[0.03] transition-colors"
+          aria-expanded="false"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-[#8B9FFF]/15 border border-[#8B9FFF]/30 flex items-center justify-center text-[#8B9FFF] shrink-0">
+              <span class="text-base">✦</span>
+            </div>
+            <div>
+              <span class="font-bold text-sm text-white block">6 Fitur Pendamping DreamWise</span>
+              <span class="text-[11px] text-slate-300">Lihat konsep lengkap di dalam aplikasi</span>
+            </div>
+          </div>
+          <svg id="featuresChevron" class="w-5 h-5 text-[#8B9FFF] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
         </button>
 
-        <!-- Accordion 2 Body -->
-        <div id="widgetContent" class="accordion-content">
-          <div class="accordion-inner">
-            <div class="px-4 pb-4 pt-2 border-t border-starlight-blue/15 space-y-4">
-
-              <!-- Interactive Grounding 6-Step + Completion Stepper -->
-              <div id="groundingCard" class="grounding-card-dark rounded-2xl p-4 relative overflow-hidden">
-                <!-- Top Header: Back Button + Step Label -->
-                <div class="flex items-center justify-between gap-3 mb-2">
-                  <button
-                    id="groundingBackBtn"
-                    type="button"
-                    class="text-[11px] font-medium text-white/75 hover:text-white transition opacity-0 pointer-events-none cursor-pointer"
-                  >
-                    ← Kembali
-                  </button>
-                  <span id="groundingStepBadge" class="text-[11px] font-semibold tracking-wide text-starlight-gold">
-                    Langkah 1 dari 6
-                  </span>
-                </div>
-
-                <!-- 6-Segment Progress Bar -->
-                <div class="flex gap-1.5 mb-4" id="groundingDots">
-                  <span class="h-1.5 flex-1 rounded-full bg-starlight-gold transition-all duration-300"></span>
-                  <span class="h-1.5 flex-1 rounded-full bg-white/20 transition-all duration-300"></span>
-                  <span class="h-1.5 flex-1 rounded-full bg-white/20 transition-all duration-300"></span>
-                  <span class="h-1.5 flex-1 rounded-full bg-white/20 transition-all duration-300"></span>
-                  <span class="h-1.5 flex-1 rounded-full bg-white/20 transition-all duration-300"></span>
-                  <span class="h-1.5 flex-1 rounded-full bg-white/20 transition-all duration-300"></span>
-                </div>
-
-                <!-- Step Visual Icon + Copy -->
-                <div id="groundingBody" class="text-center py-2 px-1 transition-opacity duration-200">
-                  <div id="groundingIconWrap" class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-starlight-gold/15 border border-starlight-gold/35 flex items-center justify-center text-starlight-gold shadow-inner">
-                    <!-- Dynamic SVG Icon injected by JS -->
-                  </div>
-                  <h3 id="groundingTitle" class="font-extrabold text-lg sm:text-xl text-white tracking-tight leading-snug">
-                    Apa yang kamu lihat?
-                  </h3>
-                  <p id="groundingDesc" class="text-xs sm:text-[13px] text-white/90 mt-1.5 leading-relaxed max-w-xs mx-auto">
-                    Amati benda, warna, dan detail di sekitarmu. Perhatikan hal-hal yang mungkin terlewat.
-                  </p>
-                </div>
-
-                <!-- Action Button -->
-                <div class="mt-4 flex flex-col items-center">
-                  <button
-                    id="groundingNextBtn"
-                    type="button"
-                    class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-[13px] font-bold bg-[#16275E] hover:bg-[#1C3278] text-white border border-white/20 shadow-md active:scale-[0.99] transition cursor-pointer"
-                  >
-                    Selanjutnya
-                  </button>
-                </div>
-              </div>
-
-              <!-- Interactive Ambient Noise Simulator (Web Audio API) -->
-              <div class="p-3.5 rounded-xl bg-night-900/85 border border-starlight-blue/20">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-starlight-blue">
-                    🎧 Audio Fokus (Web Audio)
-                  </span>
-                  <span id="audioStatus" class="text-[11px] text-slate-400">
-                    Mati
-                  </span>
-                </div>
-                <p class="text-[11.5px] text-slate-300 mb-3">
-                  Ganti lagu berlirik dengan suara ambient penenang agar pikiran tidak melayang saat nugas:
-                </p>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    data-noise="brown"
-                    class="noise-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold bg-night-800 hover:bg-night-700 border border-starlight-blue/25 text-slate-200 transition cursor-pointer"
-                  >
-                    <span>🟤</span> Brown Noise (Fokus)
-                  </button>
-                  <button
-                    type="button"
-                    data-noise="rain"
-                    class="noise-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold bg-night-800 hover:bg-night-700 border border-starlight-blue/25 text-slate-200 transition cursor-pointer"
-                  >
-                    <span>🌧️</span> Rain Noise (Tenang)
-                  </button>
-                </div>
-              </div>
-
+        <div id="featuresPanel" class="hidden px-4 pb-4 pt-1 border-t border-white/10">
+          <div class="grid grid-cols-2 gap-2.5 mt-2.5 text-left">
+            <div class="p-3 rounded-xl bg-[#0D1631]/90 border border-[#8B9FFF]/20">
+              <span class="text-[#F8D448] text-xs font-bold block">✦ Grounding 5-4-3-2-1</span>
+              <span class="text-[11px] text-slate-300 mt-0.5 block">Panduan sensorik + Body Scan 60 detik</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0D1631]/90 border border-[#8B9FFF]/20">
+              <span class="text-[#F8D448] text-xs font-bold block">✦ Journaling</span>
+              <span class="text-[11px] text-slate-300 mt-0.5 block">Catat waktu, mood, dan pola harian</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0D1631]/90 border border-[#8B9FFF]/20">
+              <span class="text-[#F8D448] text-xs font-bold block">✦ Noise List Fokus</span>
+              <span class="text-[11px] text-slate-300 mt-0.5 block">Brown, Pink, Ocean & Rain Noise</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0D1631]/90 border border-[#8B9FFF]/20">
+              <span class="text-[#F8D448] text-xs font-bold block">✦ Daily Planner</span>
+              <span class="text-[11px] text-slate-300 mt-0.5 block">Pecah tugas besar jadi langkah kecil</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0D1631]/90 border border-[#8B9FFF]/20">
+              <span class="text-[#F8D448] text-xs font-bold block">✦ Progress Tracking</span>
+              <span class="text-[11px] text-slate-300 mt-0.5 block">Pantau konsistensi fokus mingguan</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0D1631]/90 border border-[#8B9FFF]/20">
+              <span class="text-[#F8D448] text-xs font-bold block">✦ News Feed Edukasi</span>
+              <span class="text-[11px] text-slate-300 mt-0.5 block">Wawasan klinis & tips kelola MD</span>
             </div>
           </div>
         </div>
@@ -570,370 +448,270 @@
 
     </section>
 
-    <!-- Footer Academic Note & Copyright -->
-    <footer class="w-full mt-8 pt-5 border-t border-starlight-blue/15 text-center space-y-4">
-      <div class="px-4 py-3 rounded-2xl bg-night-800/75 border border-starlight-blue/20 text-[11.5px] text-slate-300 leading-relaxed">
-        <span class="text-starlight-gold font-semibold">Catatan Proyek Kuliah:</span> Saat ini DreamWise merupakan konsep &amp; prototipe untuk tugas mata kuliah Design Thinking (belum dirilis di App Store / Play Store).
-      </div>
-
-      <div class="flex flex-col items-center gap-1">
-        <p class="text-xs font-semibold text-slate-300">
-          © 2026 DreamWise •
-          <a href="https://www.instagram.com/dreamwise.me/" target="_blank" rel="noopener noreferrer" class="text-starlight-blue hover:text-starlight-gold transition">
-            @dreamwise.me
-          </a>
-        </p>
-      </div>
+    <!-- Academic Project Disclaimer Footer -->
+    <footer class="w-full text-center px-3 pt-4 border-t border-white/10">
+      <p class="text-[11px] text-slate-300/85 leading-relaxed mb-2">
+        <strong class="text-[#F8D448] font-semibold">Catatan Proyek Kuliah:</strong> Saat ini DreamWise merupakan konsep &amp; prototipe untuk tugas mata kuliah Design Thinking (belum dirilis di App Store / Play Store).
+      </p>
+      <p class="text-[11px] text-slate-400">
+        © 2026 DreamWise • <a href="https://www.instagram.com/dreamwise.me/" target="_blank" rel="noopener noreferrer" class="text-[#8B9FFF] hover:underline">@dreamwise.me</a>
+      </p>
     </footer>
 
   </main>
 
   <script>
-    // --- 1. Multi-Filename Image Resolver (Zero Renaming Needed) ---
-    function bindImageFallbackChain(imgId, candidates, fallbackElId) {
-      const imgEl = document.getElementById(imgId);
-      const fallbackEl = document.getElementById(fallbackElId);
-      if (!imgEl) return;
-
-      let attemptIndex = 0;
-
-      function tryNextSource() {
-        attemptIndex += 1;
-        if (attemptIndex < candidates.length) {
-          imgEl.src = candidates[attemptIndex];
-        } else {
-          imgEl.style.display = 'none';
-          if (fallbackEl) {
-            fallbackEl.classList.remove('hidden');
-          }
-        }
+    // 1. Automatic Image Resolver (handles unrenamed or renamed files in same folder)
+    function loadFirstAvailableImage(imgEl, fallbackEl, candidates) {
+      let idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) return;
+        const tester = new Image();
+        const src = candidates[idx++];
+        tester.onload = () => {
+          imgEl.src = src;
+          imgEl.classList.remove('hidden');
+          if (fallbackEl) fallbackEl.classList.add('hidden');
+        };
+        tester.onerror = tryNext;
+        tester.src = src;
       }
-
-      imgEl.addEventListener('error', tryNextSource);
-
-      // Handle case where initial image already failed before listener attached
-      if (imgEl.complete && imgEl.naturalWidth === 0) {
-        tryNextSource();
-      }
+      tryNext();
     }
 
-    bindImageFallbackChain(
-      'profileAvatarImg',
-      [
-        './Propel Pic (1).jpg',
-        './Propel Pic (1)_2.jpg',
-        './avatar.jpg',
-        './avatar.png'
-      ],
-      'lumiFallbackSvg'
+    loadFirstAvailableImage(
+      document.getElementById('avatarImg'),
+      document.getElementById('avatarFallback'),
+      ['./Propel Pic (1).jpg', './Propel Pic (1)_2.jpg', './avatar.jpg', './avatar.png']
     );
 
-    bindImageFallbackChain(
-      'brandLogoImg',
-      [
-        './ver transparent bg.png',
-        './ver transparent bg_2.png',
-        './logo.png'
-      ],
-      'logoFallbackText'
+    loadFirstAvailableImage(
+      document.getElementById('logoImg'),
+      document.getElementById('logoFallback'),
+      ['./ver transparent bg.png', './ver transparent bg_2.png', './logo.png']
     );
 
-    // --- 2. Accordion Toggles ---
-    function setupAccordion(toggleId, contentId, chevronId) {
-      const btn = document.getElementById(toggleId);
-      const content = document.getElementById(contentId);
-      const chevron = document.getElementById(chevronId);
-
-      if (!btn || !content || !chevron) return;
-
-      btn.addEventListener('click', () => {
-        const isOpen = content.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(isOpen));
-        chevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-      });
-    }
-
-    setupAccordion('featuresToggle', 'featuresContent', 'featuresChevron');
-    setupAccordion('widgetToggle', 'widgetContent', 'widgetChevron');
-
-    // --- 3. Interactive Grounding 6-Step + Completion Flow (Matches DreamWise App) ---
+    // 2. Grounding 6-Step + Completion Flow (matching DreamWise app screens)
     const groundingSteps = [
       {
-        theme: 'dark',
+        mode: 'dark',
         stepLabel: 'Langkah 1 dari 6',
         title: 'Apa yang kamu lihat?',
         desc: 'Amati benda, warna, dan detail di sekitarmu. Perhatikan hal-hal yang mungkin terlewat.',
-        btnText: 'Selanjutnya',
-        icon: `<svg class="w-8 h-8 text-starlight-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
-          <circle cx="12" cy="12" r="3.2" fill="currentColor"/>
-        </svg>`
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3" fill="#F8D448"/></svg>`
       },
       {
-        theme: 'cobalt',
+        mode: 'cobalt',
         stepLabel: 'Langkah 2 dari 6',
         title: 'Rasakan Sentuhan',
         desc: 'Sentuh benda di dekatmu. Perhatikan tekstur, suhu, dan bentuknya.',
-        btnText: 'Selanjutnya',
-        icon: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 11V4.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V13m0-1.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2.5a5.5 5.5 0 0 1-4.8-2.8l-1.9-3.3a1.4 1.4 0 0 1 2.2-1.7L9 14.5V6.5a1.5 1.5 0 0 1 3 0V11"/>
-        </svg>`
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 00-4 0v5M14 10V4a2 2 0 00-4 0v6M10 10.5V6a2 2 0 00-4 0v8"/><path d="M18 8a2 2 0 114 0v6a8 8 0 01-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 012.83-2.82L7 15"/></svg>`
       },
       {
-        theme: 'cobalt',
+        mode: 'cobalt',
         stepLabel: 'Langkah 3 dari 6',
         title: 'Dengarkan',
         desc: 'Diam sejenak dan kenali suara yang terdengar, baik dari dekat maupun dari kejauhan.',
-        btnText: 'Selanjutnya',
-        icon: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9a6 6 0 1 1 12 0c0 3.5-2 5.5-3 7.5-.7 1.4-1.5 2.5-3 2.5a2.5 2.5 0 0 1-2.5-2.5"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-1 2.5-2 3.5"/>
-        </svg>`
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8.5a6.5 6.5 0 1113 0c0 6-6 6-6 10a3.5 3.5 0 11-7 0"/><path d="M15 8.5a2.5 2.5 0 00-5 0v1a2 2 0 110 4"/></svg>`
       },
       {
-        theme: 'cobalt',
+        mode: 'cobalt',
         stepLabel: 'Langkah 4 dari 6',
         title: 'Kenali Aromanya',
         desc: 'Tarik napas perlahan dan perhatikan aroma yang bisa kamu kenali di sekitarmu.',
-        btnText: 'Selanjutnya',
-        icon: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16c1.5-2 1.5-4 0-6s-1.5-4 0-6"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18c1.5-2 1.5-4 0-6s-1.5-4 0-6"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 16c1.5-2 1.5-4 0-6s-1.5-4 0-6"/>
-        </svg>`
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg>`
       },
       {
-        theme: 'cobalt',
+        mode: 'cobalt',
         stepLabel: 'Langkah 5 dari 6',
         title: 'Sadari Rasa',
         desc: 'Perhatikan rasa yang tertinggal di lidahmu. Rasakan sensasi dengan perlahan.',
-        btnText: 'Selanjutnya',
-        icon: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z"/>
-        </svg>`
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`
       },
       {
-        theme: 'cobalt',
+        mode: 'cobalt',
         stepLabel: 'Langkah 6 dari 6',
         title: 'Kenali Tubuhmu',
         desc: 'Arahkan perhatian ke setiap bagian tubuh. Sadari sensasi seperti ketegangan, rileks, atau sentuhan yang dirasakan.',
-        btnText: 'Selesai',
-        icon: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="5" r="2.2"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 10h12M12 10v5m0 0-3 6m3-6 3 6"/>
-        </svg>`
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M12 9v6m-4-4l4 1 4-1m-5 4l-1 5m6-5l1 5"/></svg>`
       },
       {
-        theme: 'cobalt',
+        mode: 'cobalt',
         stepLabel: 'Selesai • 6/6',
         title: 'Kamu berhasil kembali ke saat ini!',
         desc: 'Kamu sudah berusaha, dan itu sudah cukup untuk hari ini, terus hargai semua proses ya!',
-        btnText: 'Ulangi Grounding',
-        icon: `<svg class="w-8 h-8 text-starlight-gold" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L14.7 8.4L21.6 9.1L16.4 13.7L17.9 20.5L12 16.9L6.1 20.5L7.6 13.7L2.4 9.1L9.3 8.4L12 2Z"/>
-        </svg>`
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`,
+        completed: true
       }
     ];
 
     let currentStep = 0;
-    const groundingCardEl = document.getElementById('groundingCard');
-    const groundingBadgeEl = document.getElementById('groundingStepBadge');
-    const groundingBackBtn = document.getElementById('groundingBackBtn');
-    const groundingIconWrapEl = document.getElementById('groundingIconWrap');
-    const groundingTitleEl = document.getElementById('groundingTitle');
-    const groundingDescEl = document.getElementById('groundingDesc');
+    const groundingCard = document.getElementById('groundingCard');
+    const groundingStepLabel = document.getElementById('groundingStepLabel');
+    const groundingDots = document.getElementById('groundingDots');
+    const groundingIconWrap = document.getElementById('groundingIconWrap');
+    const groundingTitle = document.getElementById('groundingTitle');
+    const groundingDesc = document.getElementById('groundingDesc');
+    const groundingPrevBtn = document.getElementById('groundingPrevBtn');
     const groundingNextBtn = document.getElementById('groundingNextBtn');
-    const groundingDots = document.querySelectorAll('#groundingDots span');
 
-    function renderGroundingStep(index) {
-      const step = groundingSteps[index];
-      const isComplete = index === groundingSteps.length - 1;
+    function renderGroundingStep() {
+      const step = groundingSteps[currentStep];
+      groundingCard.className = `${step.mode === 'dark' ? 'grounding-dark-mode' : 'grounding-cobalt-mode'} rounded-2xl p-5 text-center transition-all duration-300 shadow-inner`;
 
-      // Switch card background theme between Step 1 dark mode and Steps 2-6+ cobalt blue
-      if (step.theme === 'dark') {
-        groundingCardEl.classList.remove('grounding-card-cobalt');
-        groundingCardEl.classList.add('grounding-card-dark');
-        groundingBadgeEl.classList.remove('text-white/90');
-        groundingBadgeEl.classList.add('text-starlight-gold');
-        groundingIconWrapEl.className = 'w-14 h-14 mx-auto mb-3 rounded-2xl bg-starlight-gold/15 border border-starlight-gold/35 flex items-center justify-center text-starlight-gold shadow-inner';
-        groundingNextBtn.className = 'w-full py-2.5 px-4 rounded-xl text-xs sm:text-[13px] font-bold bg-[#16275E] hover:bg-[#1C3278] text-white border border-white/20 shadow-md active:scale-[0.99] transition cursor-pointer';
-      } else {
-        groundingCardEl.classList.remove('grounding-card-dark');
-        groundingCardEl.classList.add('grounding-card-cobalt');
-        groundingBadgeEl.classList.remove('text-starlight-gold');
-        groundingBadgeEl.classList.add('text-white/90');
-        groundingIconWrapEl.className = 'w-14 h-14 mx-auto mb-3 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center text-white shadow-inner';
-        groundingNextBtn.className = isComplete
-          ? 'w-full py-2.5 px-4 rounded-xl text-xs sm:text-[13px] font-extrabold bg-starlight-gold hover:brightness-105 text-night-950 shadow-md active:scale-[0.99] transition cursor-pointer'
-          : 'w-full py-2.5 px-4 rounded-xl text-xs sm:text-[13px] font-bold bg-[#16275E] hover:bg-[#1C3278] text-white border border-white/20 shadow-md active:scale-[0.99] transition cursor-pointer';
+      groundingStepLabel.textContent = step.stepLabel;
+      groundingStepLabel.className = step.mode === 'dark' ? 'text-[#F8D448]' : 'text-white/90';
+
+      groundingDots.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const dot = document.createElement('span');
+        const active = i <= Math.min(currentStep, 5);
+        dot.className = `h-1.5 rounded-full transition-all ${i === currentStep ? 'w-4 bg-[#F8D448]' : active ? 'w-1.5 bg-white/80' : 'w-1.5 bg-white/30'}`;
+        groundingDots.appendChild(dot);
       }
 
-      // Back button visibility
-      if (index > 0 && !isComplete) {
-        groundingBackBtn.classList.remove('opacity-0', 'pointer-events-none');
+      groundingIconWrap.innerHTML = step.icon;
+      groundingIconWrap.className = `w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center relative z-10 ${step.mode === 'dark' ? 'bg-white/10 text-[#F8D448]' : 'bg-white/20 text-white'}`;
+
+      groundingTitle.textContent = step.title;
+      groundingDesc.textContent = step.desc;
+
+      if (currentStep > 0 && !step.completed) {
+        groundingPrevBtn.classList.remove('hidden');
       } else {
-        groundingBackBtn.classList.add('opacity-0', 'pointer-events-none');
+        groundingPrevBtn.classList.add('hidden');
       }
 
-      // Update copy & icon
-      groundingBadgeEl.textContent = step.stepLabel;
-      groundingIconWrapEl.innerHTML = step.icon;
-      groundingTitleEl.textContent = step.title;
-      groundingDescEl.textContent = step.desc;
-      groundingNextBtn.textContent = step.btnText;
-
-      // Update 6 progress segments
-      groundingDots.forEach((dot, i) => {
-        if (isComplete || i <= index) {
-          dot.className = step.theme === 'dark'
-            ? 'h-1.5 flex-1 rounded-full bg-starlight-gold transition-all duration-300'
-            : 'h-1.5 flex-1 rounded-full bg-white transition-all duration-300';
-        } else {
-          dot.className = 'h-1.5 flex-1 rounded-full bg-white/25 transition-all duration-300';
-        }
-      });
+      if (step.completed) {
+        groundingNextBtn.textContent = 'Ulangi Grounding';
+        groundingNextBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-[#F8D448] hover:bg-[#FBE06B] text-[#0B1124] shadow-md transition-all relative z-10';
+      } else {
+        groundingNextBtn.textContent = 'Selanjutnya';
+        groundingNextBtn.className = `flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold shadow-md transition-all relative z-10 ${step.mode === 'dark' ? 'bg-[#2558E4] hover:bg-[#1D4ED8] text-white' : 'bg-white text-[#1D4ED8] hover:bg-blue-50'}`;
+      }
     }
 
-    if (groundingNextBtn && groundingBackBtn) {
-      renderGroundingStep(0);
+    groundingNextBtn.addEventListener('click', () => {
+      if (currentStep >= groundingSteps.length - 1) {
+        currentStep = 0;
+      } else {
+        currentStep++;
+      }
+      renderGroundingStep();
+    });
 
-      groundingNextBtn.addEventListener('click', () => {
-        if (currentStep < groundingSteps.length - 1) {
-          currentStep += 1;
-        } else {
-          currentStep = 0;
-        }
-        renderGroundingStep(currentStep);
-      });
+    groundingPrevBtn.addEventListener('click', () => {
+      if (currentStep > 0) {
+        currentStep--;
+        renderGroundingStep();
+      }
+    });
 
-      groundingBackBtn.addEventListener('click', () => {
-        if (currentStep > 0) {
-          currentStep -= 1;
-          renderGroundingStep(currentStep);
-        }
-      });
-    }
+    renderGroundingStep();
 
-    // --- 4. Web Audio API Ambient Noise Synthesizer (Brown & Rain/Pink Noise) ---
+    // 3. Accordions (Grounding & 6 Fitur)
+    const toggleGroundingBtn = document.getElementById('toggleGroundingBtn');
+    const groundingPanel = document.getElementById('groundingPanel');
+    const groundingChevron = document.getElementById('groundingChevron');
+
+    toggleGroundingBtn.addEventListener('click', () => {
+      const isHidden = groundingPanel.classList.toggle('hidden');
+      toggleGroundingBtn.setAttribute('aria-expanded', String(!isHidden));
+      groundingChevron.classList.toggle('rotate-180', !isHidden);
+    });
+
+    const toggleFeaturesBtn = document.getElementById('toggleFeaturesBtn');
+    const featuresPanel = document.getElementById('featuresPanel');
+    const featuresChevron = document.getElementById('featuresChevron');
+
+    toggleFeaturesBtn.addEventListener('click', () => {
+      const isHidden = featuresPanel.classList.toggle('hidden');
+      toggleFeaturesBtn.setAttribute('aria-expanded', String(!isHidden));
+      featuresChevron.classList.toggle('rotate-180', !isHidden);
+    });
+
+    // 4. Web Audio API Ambient Noise Generator (Brown & Rain)
     let audioCtx = null;
     let activeNoiseNode = null;
-    let activeGainNode = null;
-    let activeNoiseType = null;
-
+    let activeType = null;
+    const noiseStatus = document.getElementById('noiseStatus');
     const noiseBtns = document.querySelectorAll('.noise-btn');
-    const audioStatusEl = document.getElementById('audioStatus');
 
-    function stopAmbientNoise() {
+    function stopNoise() {
       if (activeNoiseNode) {
-        try {
-          activeNoiseNode.stop();
-          activeNoiseNode.disconnect();
-        } catch (e) {}
+        try { activeNoiseNode.stop(); } catch (e) {}
+        activeNoiseNode.disconnect();
         activeNoiseNode = null;
       }
-      if (activeGainNode) {
-        try {
-          activeGainNode.disconnect();
-        } catch (e) {}
-        activeGainNode = null;
-      }
-      activeNoiseType = null;
-      audioStatusEl.textContent = 'Mati';
-      audioStatusEl.className = 'text-[11px] text-slate-400';
-
-      noiseBtns.forEach((btn) => {
-        btn.classList.remove('border-starlight-gold', 'bg-night-700', 'text-starlight-gold');
-        btn.classList.add('border-starlight-blue/25', 'bg-night-800', 'text-slate-200');
-      });
+      activeType = null;
+      noiseStatus.textContent = 'Redam pikiran berisik tanpa lirik lagu';
+      noiseBtns.forEach(b => b.classList.remove('ring-2', 'ring-[#F8D448]'));
     }
 
-    function playAmbientNoise(type) {
-      if (activeNoiseType === type) {
-        stopAmbientNoise();
+    function playNoise(type) {
+      if (activeType === type) {
+        stopNoise();
         return;
       }
-
-      stopAmbientNoise();
-
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        audioStatusEl.textContent = 'Browser tidak mendukung audio';
-        return;
-      }
+      stopNoise();
 
       if (!audioCtx) {
-        audioCtx = new AudioContextClass();
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
       if (audioCtx.state === 'suspended') {
         audioCtx.resume();
       }
 
-      const bufferSize = audioCtx.sampleRate * 3;
+      const bufferSize = 2 * audioCtx.sampleRate;
       const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const output = noiseBuffer.getChannelData(0);
 
-      if (type === 'brown') {
-        // Warm, deep Brown Noise
-        let lastOut = 0.0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        if (type === 'brown') {
           output[i] = (lastOut + 0.02 * white) / 1.02;
           lastOut = output[i];
           output[i] *= 2.8;
-        }
-      } else {
-        // Soft Pink / Rain Noise
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + white * 0.0555179;
-          b1 = 0.99332 * b1 + white * 0.0750759;
-          b2 = 0.96900 * b2 + white * 0.1538520;
-          b3 = 0.86650 * b3 + white * 0.3104856;
-          b4 = 0.55000 * b4 + white * 0.5329522;
-          b5 = -0.7616 * b5 - white * 0.0168980;
-          output[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
-          output[i] *= 0.08;
-          b6 = white * 0.115926;
+        } else {
+          // Softer filtered rain-like texture
+          output[i] = (lastOut + 0.08 * white) / 1.08;
+          lastOut = output[i];
+          output[i] *= 1.4;
         }
       }
 
-      const whiteNoise = audioCtx.createBufferSource();
-      whiteNoise.buffer = noiseBuffer;
-      whiteNoise.loop = true;
+      const source = audioCtx.createBufferSource();
+      source.buffer = noiseBuffer;
+      source.loop = true;
 
       const filter = audioCtx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.value = type === 'brown' ? 380 : 1200;
+      filter.frequency.value = type === 'brown' ? 320 : 950;
 
-      const gainNode = audioCtx.createGain();
-      gainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(type === 'brown' ? 0.28 : 0.22, audioCtx.currentTime + 0.6);
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.22;
 
-      whiteNoise.connect(filter);
-      filter.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      source.start();
 
-      whiteNoise.start(0);
-      activeNoiseNode = whiteNoise;
-      activeGainNode = gainNode;
-      activeNoiseType = type;
+      activeNoiseNode = source;
+      activeType = type;
+      noiseStatus.textContent = type === 'brown'
+        ? 'Memutar Brown Noise (klik lagi untuk berhenti)'
+        : 'Memutar Rain Noise (klik lagi untuk berhenti)';
 
-      audioStatusEl.textContent = type === 'brown' ? 'Memutar Brown Noise...' : 'Memutar Rain Noise...';
-      audioStatusEl.className = 'text-[11px] font-semibold text-starlight-gold';
-
-      noiseBtns.forEach((btn) => {
-        if (btn.dataset.noise === type) {
-          btn.classList.remove('border-starlight-blue/25', 'bg-night-800', 'text-slate-200');
-          btn.classList.add('border-starlight-gold', 'bg-night-700', 'text-starlight-gold');
+      noiseBtns.forEach(b => {
+        if (b.dataset.noise === type) {
+          b.classList.add('ring-2', 'ring-[#F8D448]');
         }
       });
     }
 
-    noiseBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        playAmbientNoise(btn.dataset.noise);
-      });
+    noiseBtns.forEach(btn => {
+      btn.addEventListener('click', () => playNoise(btn.dataset.noise));
     });
   </script>
 </body>
